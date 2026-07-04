@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Habit Tracker</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #001f3f, #003366);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial;
+}
+
+.container {
+    position: relative;
+    text-align: center;
+}
+
+/* Hide real checkbox */
+.container input {
+    display: none;
+}
+
+/* Card */
+.card {
+    background: rgba(255,255,255,0.1);
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+}
+
+/* Title */
+h2 {
+    color: white;
+}
+
+/* Habit buttons */
+label {
+    display: inline-block;
+    margin: 10px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Hover */
+label:hover {
+    background: #00c3ff;
+}
+
+/* ✅ Tick appears AFTER click */
+input:checked + label {
+    background: #00ff99;
+    color: black;
+    font-weight: bold;
+}
+
+/* Add tick symbol */
+input:checked + label::after {
+    content: " ✔";
+}
+
+/* Balloons */
+.balloons {
+    position: absolute;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+}
+
+.balloon {
+    width: 40px;
+    height: 50px;
+    border-radius: 50%;
+    display: inline-block;
+    margin: 5px;
+    animation: float 3s infinite;
+}
+
+.balloon:nth-child(1){background:red;}
+.balloon:nth-child(2){background:yellow;}
+.balloon:nth-child(3){background:green;}
+
+@keyframes float {
+    0% {transform: translateY(0);}
+    100% {transform: translateY(-200px);}
+}
+
+.reward-box {
+    position: absolute;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    opacity: 0;
+    transition: 0.5s;
+}
+
+.reward-msg {
+    font-size: 24px;
+    color: #00ffcc;
+    font-weight: bold;
+    animation: pop 0.5s ease;
+}
+
+.motivation-msg {
+    margin-top: 10px;
+    font-size: 16px;
+    color: white;
+    opacity: 0.9;
+}
+
+@keyframes pop {
+    0% { transform: scale(0); }
+    100% { transform: scale(1); }
+}
+/* 🎯 FINAL LOGIC */
+#c1:checked ~ #c2:checked ~ #c3:checked ~ #c4:checked ~ .balloons {
+    opacity: 1;
+}
+
+#c1:checked ~ #c2:checked ~ #c3:checked ~ #c4:checked ~ .reward-box {
+    opacity: 1;
+};
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+ <div class="card">
+        <h2>Habit Tracker 🎯</h2>
+    </div>
+    <!-- Inputs + labels (IMPORTANT ORDER) -->
+    <input type="checkbox" id="c1">
+    <label for="c1">Workout</label>
+
+    <input type="checkbox" id="c2">
+    <label for="c2">Study</label>
+
+    <input type="checkbox" id="c3">
+    <label for="c3">Read</label>
+
+    <input type="checkbox" id="c4">
+    <label for="c4">Water</label>
+
+  <input type="checkbox" id="c5">
+    <label for="c5">Meditate</label>
+
+    <!-- Balloons -->
+    <div class="balloons">
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+    </div>
+
+    <!-- Reward -->
+    <div class="reward-box">
+    <div class="reward-msg">🎉 Reward Unlocked!</div>
+    <div class="motivation-msg">🔥 Amazing consistency! Keep pushing, you're becoming unstoppable 💪</div>
+</div>
+
+</div>
+
+</body>
+</html>
